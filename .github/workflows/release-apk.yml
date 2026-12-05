@@ -56,13 +56,17 @@ jobs:
           mkdir -p release
           cp android/app/build/outputs/apk/debug/app-debug.apk "release/EMYU-${TAG}.apk"
 
-      - name: Create tag (manual run only)
+      - name: Create tag (manual run only, skip if exists)
         if: github.event_name == 'workflow_dispatch'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag "${TAG}"
-          git push origin "${TAG}"
+          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
+            echo "Tag ${TAG} sudah ada, dilewati."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag "${TAG}"
+            git push origin "${TAG}"
+          fi
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -71,3 +75,4 @@ jobs:
           name: EMYU ${{ env.TAG }}
           generate_release_notes: true
           files: release/EMYU-${{ env.TAG }}.apk
+          
