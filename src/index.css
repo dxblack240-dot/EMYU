@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0f0f12;
+    color: #f4f4f6;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.emyu-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.emyu-scroll::-webkit-scrollbar-track {
+  background: #141418;
+}
+.emyu-scroll::-webkit-scrollbar-thumb {
+  background: #2f2f37;
+  border-radius: 3px;
+}
+.emyu-scroll::-webkit-scrollbar-thumb:hover {
+  background: #464652;
+}

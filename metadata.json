@@ -1,0 +1,8 @@
+{
+  "name": "AKU PETANI",
+  "description": "Game simulasi pertanian padi realistis 2D pixel art di pedesaan Indonesia dengan sistem budidaya lengkap, open world desa, kendaraan, ekonomi, misi kampanye, dan penyimpanan offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
